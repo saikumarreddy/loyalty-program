@@ -1,0 +1,161 @@
+type Query {
+    # Customer queries
+    customer(customerId: ID!): Customer
+    allCustomers: [Customer!]!
+    customersByTier(tier: CustomerTier!): [Customer!]!
+    
+    # Transaction queries
+    transaction(transactionId: ID!): Transaction
+    customerTransactions(customerId: ID!): [Transaction!]!
+    
+    # Points queries
+    pointsBalance(customerId: ID!): PointsBalance
+    pointsHistory(customerId: ID!): [PointsTransactionRecord!]!
+    
+    # Redemption queries
+    redemption(redemptionId: ID!): Redemption
+    customerRedemptions(customerId: ID!): [Redemption!]!
+    redemptionCatalog: [CatalogItem!]!
+}
+
+type Mutation {
+    # Customer mutations
+    registerCustomer(input: CustomerRegistrationInput!): Customer!
+    updateCustomerTier(customerId: ID!, tier: CustomerTier!): Customer!
+    
+    # Transaction mutations
+    createTransaction(input: TransactionInput!): Transaction!
+    
+    # Redemption mutations
+    createRedemption(input: RedemptionInput!): Redemption!
+    updateRedemptionStatus(redemptionId: ID!, status: RedemptionStatus!, details: String): Redemption!
+}
+
+# Types
+type Customer {
+    customerId: ID!
+    firstName: String!
+    lastName: String!
+    email: String!
+    phoneNumber: String
+    tier: CustomerTier!
+    status: CustomerStatus!
+    totalPointsEarned: Float!
+    totalPointsRedeemed: Float!
+    createdAt: String!
+    updatedAt: String!
+}
+
+type Transaction {
+    transactionId: ID!
+    customerId: ID!
+    amount: Float!
+    type: TransactionType!
+    pointsEarned: Float!
+    description: String
+    merchantName: String
+    category: String
+    transactionDate: String!
+}
+
+type PointsBalance {
+    customerId: ID!
+    currentBalance: Float!
+    lifetimeEarned: Float!
+    lifetimeRedeemed: Float!
+    lifetimeExpired: Float!
+}
+
+type PointsTransactionRecord {
+    transactionId: String!
+    type: PointsTransactionTypeEnum!
+    points: Float!
+    description: String
+    referenceId: String
+    transactionDate: String!
+    expirationDate: String
+}
+
+type Redemption {
+    redemptionId: ID!
+    customerId: ID!
+    catalogItemId: ID!
+    itemName: String!
+    pointsRedeemed: Float!
+    status: RedemptionStatus!
+    rejectionReason: String
+    fulfillmentDetails: String
+    createdAt: String!
+    updatedAt: String!
+    fulfilledAt: String
+}
+
+type CatalogItem {
+    catalogItemId: ID!
+    name: String!
+    description: String!
+    category: String!
+    pointsCost: Float!
+    imageUrl: String
+    available: Boolean!
+    stockQuantity: Int
+}
+
+# Inputs
+input CustomerRegistrationInput {
+    firstName: String!
+    lastName: String!
+    email: String!
+    phoneNumber: String
+    tier: CustomerTier
+}
+
+input TransactionInput {
+    customerId: ID!
+    amount: Float!
+    type: TransactionType!
+    description: String
+    merchantName: String
+    category: String
+}
+
+input RedemptionInput {
+    customerId: ID!
+    catalogItemId: ID!
+    pointsToRedeem: Float!
+}
+
+# Enums
+enum CustomerTier {
+    BRONZE
+    SILVER
+    GOLD
+    PLATINUM
+}
+
+enum CustomerStatus {
+    ACTIVE
+    INACTIVE
+    SUSPENDED
+}
+
+enum TransactionType {
+    PURCHASE
+    REFUND
+    ADJUSTMENT
+}
+
+enum PointsTransactionTypeEnum {
+    EARNED
+    REDEEMED
+    EXPIRED
+    ADJUSTED
+}
+
+enum RedemptionStatus {
+    PENDING
+    APPROVED
+    REJECTED
+    FULFILLED
+    CANCELLED
+}

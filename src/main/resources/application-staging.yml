@@ -1,0 +1,25 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://mongodb-staging:27017/loyalty_program_staging}
+  
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka-staging:9092}
+
+logging:
+  level:
+    root: INFO
+    com.loyalty.platform: INFO
+    org.springframework.data.mongodb: WARN
+    org.springframework.kafka: WARN
+
+loyalty:
+  points:
+    expiration-days: 365
+    tier-multipliers:
+      BRONZE: 1.0
+      SILVER: 1.5
+      GOLD: 2.0
+      PLATINUM: 3.0
+  transaction:
+    points-per-dollar: 10

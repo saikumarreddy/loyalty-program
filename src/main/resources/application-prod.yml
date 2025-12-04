@@ -1,0 +1,46 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI}
+  
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    consumer:
+      group-id: loyalty-program-prod
+    producer:
+      acks: all
+      retries: 3
+
+logging:
+  level:
+    root: WARN
+    com.loyalty.platform: INFO
+    org.springframework.data.mongodb: ERROR
+    org.springframework.kafka: ERROR
+  file:
+    name: /var/log/loyalty-platform/application.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+
+springdoc:
+  swagger-ui:
+    enabled: false
+
+spring.graphql:
+  graphiql:
+    enabled: false
+
+loyalty:
+  points:
+    expiration-days: 365
+    tier-multipliers:
+      BRONZE: 1.0
+      SILVER: 1.5
+      GOLD: 2.0
+      PLATINUM: 3.0
+  transaction:
+    points-per-dollar: 10

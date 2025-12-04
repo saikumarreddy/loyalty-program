@@ -1,0 +1,40 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/loyalty_program_db
+      auto-index-creation: true
+  
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: loyalty-program-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.loyalty.platform: DEBUG
+    org.springframework.data.mongodb: DEBUG
+    org.springframework.kafka: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Business Logic Configuration
+loyalty:
+  points:
+    expiration-days: 365
+    tier-multipliers:
+      BRONZE: 1.0
+      SILVER: 1.5
+      GOLD: 2.0
+      PLATINUM: 3.0
+  transaction:
+    points-per-dollar: 10
